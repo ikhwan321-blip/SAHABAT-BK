@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+
+  --color-deep-emerald: #064E3B;
+  --color-forest-green: #075E4B;
+  --color-emerald-accent: #10B981;
+  --color-soft-mint: #D1FAE5;
+  --color-ivory: #FAF9F4;
+  --color-warm-white: #FFFFFF;
+  --color-navy: #142D4E;
+  --color-gold-accent: #D9AD50;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #142D4E;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variasi panel di atas background foto sekolah */
+.glass-panel {
+  background-color: rgba(250, 249, 244, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px -12px rgba(6, 78, 59, 0.22);
+}
+
+.ivory-panel {
+  background-color: rgba(250, 249, 244, 0.96);
+  border: 1px solid rgba(6, 78, 59, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 24px -12px rgba(6, 78, 59, 0.16);
+}
+
+.portal-card {
+  background-color: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 28px -10px rgba(6, 78, 59, 0.18);
+}
+
+.portal-paper-card {
+  background-color: rgba(250, 249, 244, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 173, 80, 0.35);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 26px -10px rgba(6, 78, 59, 0.16);
+}
+
+.emerald-glass-panel {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.9) 0%, rgba(7, 94, 75, 0.86) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(209, 250, 229, 0.22);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px -12px rgba(6, 78, 59, 0.35);
+}
+
+.minimal-stat-card {
+  background-color: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(6, 78, 59, 0.1);
+  border-radius: 0.875rem;
+}
+
+.portal-surface-mint {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 251, 246, 0.92) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
