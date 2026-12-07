@@ -19,7 +19,7 @@ import {
   workPrograms,
 } from '../data/school';
 import { counselors } from '../data/teachers';
-import { AksaraOrnamentDivider, PortraitAvatar } from '../components/Visuals';
+import { AksaraOrnamentDivider, TeamMemberPhoto } from '../components/Visuals';
 
 export function ProfilBKPage({
   onNavigate,
@@ -48,7 +48,7 @@ export function ProfilBKPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Sejarah BK */}
         <article className="lg:col-span-6 portal-card p-6 sm:p-8 space-y-5">
-          <div className="pb-4 border-b border-slate-200">
+          <div className="pb-4 border-b border-slate-200/70">
             <span className="text-xs font-semibold text-[#064E3B]">
               01 · Sejarah &amp; Latar Belakang
             </span>
@@ -56,7 +56,7 @@ export function ProfilBKPage({
               {bkHistory.title}
             </h2>
           </div>
-          <div className="space-y-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+          <div className="space-y-4 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
             {bkHistory.paragraphs.map((para, index) => (
               <p
                 key={index}
@@ -73,8 +73,8 @@ export function ProfilBKPage({
         </article>
 
         {/* Visi & Misi */}
-        <section className="lg:col-span-6 portal-card p-6 sm:p-8 space-y-6 bg-[#F1FCF6]/60">
-          <div className="pb-4 border-b border-slate-200">
+        <section className="lg:col-span-6 portal-paper-card p-6 sm:p-8 space-y-6">
+          <div className="pb-4 border-b border-slate-200/70">
             <span className="text-xs font-semibold text-[#064E3B]">
               02 · Arah &amp; Komitmen Layanan
             </span>
@@ -83,7 +83,7 @@ export function ProfilBKPage({
             </h2>
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-5">
+          <div className="rounded-2xl bg-white/65 backdrop-blur-xs border border-white/70 p-5">
             <div className="flex items-center gap-2 text-xs font-bold text-[#064E3B] uppercase tracking-wider mb-2">
               <Compass className="w-4 h-4" />
               <span>Visi Layanan BK</span>
@@ -102,7 +102,7 @@ export function ProfilBKPage({
               {bkVisionMission.missions.map((mission, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
+                  className="flex items-start gap-2.5 text-sm text-slate-800 leading-relaxed"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
                   <span>{mission}</span>
@@ -127,7 +127,7 @@ export function ProfilBKPage({
           {bkObjectives.map((obj, idx) => (
             <div
               key={idx}
-              className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-5"
+              className="minimal-stat-card p-5"
             >
               <div className="text-xs font-extrabold text-[#10B981] tabular-nums mb-2">
                 0{idx + 1}
@@ -156,7 +156,7 @@ export function ProfilBKPage({
               .map((node) => (
                 <div
                   key={node.role}
-                  className="rounded-2xl bg-[#142D4E] text-white p-5"
+                  className="rounded-2xl bg-[#142D4E]/90 backdrop-blur-md border border-white/20 text-white p-5"
                 >
                   <div className="text-xs font-semibold text-[#F5B942]">
                     {node.role}
@@ -172,11 +172,11 @@ export function ProfilBKPage({
               .filter((n) => n.tier !== 'pimpinan')
               .map((node) => (
                 <div
-                  key={node.role}
-                  className={`rounded-2xl p-5 border ${
+                  key={node.name}
+                  className={`rounded-2xl p-5 border backdrop-blur-xs ${
                     node.tier === 'koordinator'
-                      ? 'bg-[#D1FAE5]/60 border-[#10B981]/50 text-[#064E3B]'
-                      : 'bg-[#F8FAFC] border-slate-200 text-[#142D4E]'
+                      ? 'bg-[#D1FAE5]/65 border-[#10B981]/50 text-[#064E3B]'
+                      : 'bg-white/65 border-white/65 text-[#142D4E]'
                   }`}
                 >
                   <div className="text-xs font-bold uppercase tracking-wide opacity-80">
@@ -190,16 +190,19 @@ export function ProfilBKPage({
         </div>
       </section>
 
-      {/* Profil Guru BK */}
+      {/* TIM SAHABAT BK */}
       <section className="glass-panel p-5 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-semibold text-[#064E3B]">
-              05 · Tim Konselor Sekolah
+              05 · Konselor Sekolah
             </span>
             <h2 className="font-serif text-2xl font-bold text-[#142D4E] mt-1">
-              Profil Lengkap Guru BK
+              TIM SAHABAT BK
             </h2>
+            <p className="text-xs sm:text-sm text-slate-700 mt-1">
+              Kenali tim Sahabat BK yang siap mendampingi dan mendukung perkembangan peserta didik.
+            </p>
           </div>
           <button
             type="button"
@@ -215,39 +218,40 @@ export function ProfilBKPage({
           {counselors.map((teacher) => (
             <div
               key={teacher.id}
-              className="minimal-stat-card p-5 flex flex-col justify-between space-y-5"
+              className="group minimal-stat-card p-5 flex flex-col justify-between space-y-4"
             >
-              <div>
-                <div className="flex items-center gap-4">
-                  <PortraitAvatar
-                    palette={teacher.avatarPalette}
-                    size={82}
-                    label={`Foto ${teacher.fullNameWithDegree}`}
-                  />
-                  <div>
-                    <h3 className="text-base font-bold text-[#142D4E] leading-snug">
-                      {teacher.fullNameWithDegree}
-                    </h3>
-                    <p className="text-xs font-semibold text-[#064E3B] mt-0.5">
-                      {teacher.role}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {teacher.assignedClasses}
-                    </p>
-                  </div>
+              <div className="space-y-4">
+                <TeamMemberPhoto
+                  photoUrl={teacher.photoUrl}
+                  photoPosition={teacher.photoPosition}
+                  fullNameWithDegree={teacher.fullNameWithDegree}
+                  avatarPalette={teacher.avatarPalette}
+                  variant="card"
+                />
+
+                <div>
+                  <h3 className="text-base font-bold text-[#142D4E] leading-snug">
+                    {teacher.fullNameWithDegree}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#064E3B] mt-0.5">
+                    {teacher.role}
+                  </p>
+                  <p className="text-xs text-slate-600 mt-1">
+                    {teacher.assignedClasses}
+                  </p>
                 </div>
 
-                <p className="text-sm text-slate-600 leading-relaxed mt-4">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {teacher.bio}
                 </p>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                <div className="pt-3 border-t border-slate-200/70 text-xs text-slate-700">
                   <span className="font-semibold text-[#142D4E]">Fokus Layanan: </span>
                   {teacher.focusAreas.join(' · ')}
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3.5 space-y-1.5 text-xs text-slate-600">
+              <div className="rounded-xl bg-white/65 border border-white/70 p-3.5 space-y-1.5 text-xs text-slate-700">
                 <div className="flex items-center gap-2">
                   <Clock className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                   <span>{teacher.schedule}</span>
@@ -309,7 +313,7 @@ export function ProfilBKPage({
           </div>
         </section>
 
-        <section className="lg:col-span-4 portal-card p-6 sm:p-8 bg-[#F1FCF6]">
+        <section className="lg:col-span-4 portal-paper-card p-6 sm:p-8">
           <div className="mb-4">
             <span className="text-xs font-semibold text-[#064E3B]">
               07 · Operasional
@@ -318,7 +322,7 @@ export function ProfilBKPage({
               Jadwal Layanan Ruang BK
             </h2>
           </div>
-          <div className="space-y-4 text-sm text-slate-700">
+          <div className="space-y-4 text-sm text-slate-800">
             <div className="flex items-start gap-3">
               <Calendar className="w-4 h-4 text-[#064E3B] shrink-0 mt-1" />
               <div>
@@ -333,7 +337,7 @@ export function ProfilBKPage({
                 <div>{schoolIdentity.roomLocation}</div>
               </div>
             </div>
-            <div className="rounded-xl bg-white border border-slate-200/80 p-4 text-xs text-slate-600 leading-relaxed">
+            <div className="rounded-xl bg-white/65 border border-white/70 p-4 text-xs text-slate-700 leading-relaxed">
               Siswa dapat berkonsultasi pada jam istirahat, jam pelajaran kosong dengan izin guru mata pelajaran, atau setelah pulang sekolah melalui perjanjian terlebih dahulu.
             </div>
           </div>

@@ -87,7 +87,7 @@ export function TentangPage({
         </section>
 
         {/* Asas Layanan BK */}
-        <section className="lg:col-span-6 portal-card p-6 sm:p-8 space-y-5 bg-[#F1FCF6]/60">
+        <section className="lg:col-span-6 portal-paper-card p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-[#064E3B]" />
             <h2 className="text-xl font-bold text-[#142D4E]">
@@ -99,12 +99,12 @@ export function TentangPage({
             {counselingPrinciples.map((principle) => (
               <div
                 key={principle.title}
-                className="rounded-2xl bg-white border border-slate-200/80 p-4 space-y-1.5"
+                className="minimal-stat-card p-4 space-y-1.5"
               >
                 <h3 className="text-sm font-bold text-[#064E3B]">
                   {principle.title}
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed">
                   {principle.description}
                 </p>
               </div>

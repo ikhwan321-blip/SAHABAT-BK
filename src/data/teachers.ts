@@ -1,8 +1,7 @@
 /**
- * DATA STATIS TIM GURU BIMBINGAN DAN KONSELING
- * ============================================
- * Perbarui profil, jadwal layanan, dan nomor WhatsApp resmi (format 628xxx)
- * pada file ini sesuai data tim BK SMAN 1 Kota Tangerang Selatan.
+ * DATA STATIS TIM GURU BIMBINGAN DAN KONSELING (SAHABAT BK)
+ * ============================================================
+ * Nama, gelar, dan foto profil resmi tim Sahabat BK SMAN 1 Kota Tangerang Selatan.
  */
 
 export interface Counselor {
@@ -19,6 +18,8 @@ export interface Counselor {
   email: string;
   whatsappNumber: string; // Format internasional tanpa tanda +, misal: 6281200000001
   whatsappDisplay: string;
+  photoUrl: string;
+  photoPosition: string;
   avatarPalette: {
     bg: string;
     coat: string;
@@ -31,42 +32,21 @@ export interface Counselor {
 
 export const counselors: Counselor[] = [
   {
-    id: 'vidya',
-    name: 'Vidya Kusumawardhani',
-    degree: 'S.Pd., M.Pd.',
-    fullNameWithDegree: 'Dra. Vidya Kusumawardhani, M.Pd.',
-    role: 'Ketua / Koordinator BK',
-    assignedClasses: 'Kelas XII IPA & IPS (Koordinator SNBP/SNBT)',
-    focusAreas: ['Konseling Individu', 'Strategi PTN & Beasiswa', 'Pengembangan Diri'],
-    bio: 'Berpengalaman lebih dari 14 tahun mendampingi siswa SMA dalam pemetaan potensi akademik, kesiapan mental menghadapi ujian, dan rasionalisasi pemilihan jurusan perguruan tinggi.',
-    schedule: 'Senin – Jumat · 07.30 – 15.00 WIB',
-    room: 'Ruang BK 1 (Meja Koordinator)',
-    email: 'vidya.bk@sman1tangsel-contoh.sch.id',
-    whatsappNumber: '6281200000101',
-    whatsappDisplay: '+62 812-0000-0101 (Contoh)',
-    avatarPalette: {
-      bg: '#D1FAE5',
-      coat: '#064E3B',
-      accent: '#10B981',
-      hair: '#1E293B',
-      skin: '#F3D2B8',
-      hijab: true,
-    },
-  },
-  {
     id: 'serdo',
-    name: 'Serdo Pratama',
-    degree: 'S.Pd., Kons.',
-    fullNameWithDegree: 'Serdo Pratama, S.Pd., Kons.',
-    role: 'Guru BK & Pembina Karier',
-    assignedClasses: 'Kelas XI & Kelas XII (Lintas Minat & Kedinasan)',
-    focusAreas: ['Bimbingan Karier', 'Sekolah Kedinasan & PTS', 'Konseling Kelompok'],
-    bio: 'Fokus pada eksplorasi karier modern, persiapan seleksi sekolah kedinasan, jalur mandiri universitas, serta pendampingan dinamika pergaulan dan kepemimpinan siswa.',
-    schedule: 'Senin – Jumat · 08.00 – 15.30 WIB',
-    room: 'Ruang BK 2 (Konsultasi Karier)',
+    name: 'Serdo Mayendi',
+    degree: 'S.Psi., Gr.',
+    fullNameWithDegree: 'Serdo Mayendi, S.Psi., Gr.',
+    role: 'Guru Bimbingan dan Konseling',
+    assignedClasses: 'Pendampingan Karier, Kedinasan & Siswa Kelas XI–XII',
+    focusAreas: ['Bimbingan Karier', 'Sekolah Kedinasan & PTN', 'Konseling Kelompok'],
+    bio: 'Mendampingi peserta didik dalam pemetaan potensi psikologis, penguatan karakter, eksplorasi karier modern, serta strategi persiapan seleksi perguruan tinggi dan sekolah kedinasan.',
+    schedule: 'Senin – Jumat · 07.30 – 15.30 WIB',
+    room: 'Ruang Layanan BK Terpadu',
     email: 'serdo.bk@sman1tangsel-contoh.sch.id',
     whatsappNumber: '6281200000102',
-    whatsappDisplay: '+62 812-0000-0102 (Contoh)',
+    whatsappDisplay: '+62 812-0000-0102',
+    photoUrl: '/assets/team/serdo-mayendi.jpg',
+    photoPosition: 'center 38%',
     avatarPalette: {
       bg: '#E0F2FE',
       coat: '#142D4E',
@@ -77,19 +57,46 @@ export const counselors: Counselor[] = [
     },
   },
   {
-    id: 'intan',
-    name: 'Intan Permatasari',
-    degree: 'S.Pd., M.Psi.',
-    fullNameWithDegree: 'Intan Permatasari, S.Pd., M.Psi.',
-    role: 'Guru BK & Psikologi Pendidikan',
-    assignedClasses: 'Kelas X & Pendampingan Psikososial',
-    focusAreas: ['Kesehatan Psikologis', 'Adaptasi Kelas X', 'Bimbingan Belajar'],
-    bio: 'Mendampingi siswa baru dalam proses adaptasi belajar di SMA, pengelolaan stres akademik, manajemen waktu, serta pengembangan kecerdasan emosional remaja.',
+    id: 'vidya',
+    name: 'Vidya Bella Stefanny',
+    degree: 'S.Pd., Gr.',
+    fullNameWithDegree: 'Vidya Bella Stefanny, S.Pd., Gr.',
+    role: 'Guru Bimbingan dan Konseling',
+    assignedClasses: 'Pendampingan Akademik, SNBP/SNBT & Konseling Individu',
+    focusAreas: ['Konseling Individu', 'Strategi PTN & Beasiswa', 'Pengembangan Diri'],
+    bio: 'Berfokus pada pendampingan belajar, pengenalan minat dan bakat, kesiapan mental menghadapi evaluasi akademik, serta rasionalisasi pilihan program studi perguruan tinggi.',
     schedule: 'Senin – Jumat · 07.30 – 15.00 WIB',
-    room: 'Ruang BK 3 (Konseling Individu)',
+    room: 'Ruang Layanan BK Terpadu',
+    email: 'vidya.bk@sman1tangsel-contoh.sch.id',
+    whatsappNumber: '6281200000101',
+    whatsappDisplay: '+62 812-0000-0101',
+    photoUrl: '/assets/team/vidya-bella-stefanny.jpg',
+    photoPosition: 'center 52%',
+    avatarPalette: {
+      bg: '#D1FAE5',
+      coat: '#064E3B',
+      accent: '#10B981',
+      hair: '#1E293B',
+      skin: '#F3D2B8',
+      hijab: true,
+    },
+  },
+  {
+    id: 'intan',
+    name: 'Intan Meliana',
+    degree: 'S.Pd., Gr.',
+    fullNameWithDegree: 'Intan Meliana, S.Pd., Gr.',
+    role: 'Guru Bimbingan dan Konseling',
+    assignedClasses: 'Adaptasi Siswa, Kesehatan Psikologis & Bimbingan Sosial',
+    focusAreas: ['Kesehatan Psikologis', 'Adaptasi Belajar', 'Bimbingan Pribadi & Sosial'],
+    bio: 'Siap mendampingi peserta didik dalam proses adaptasi lingkungan SMA, pengelolaan stres akademik, manajemen waktu, serta membangun relasi sosial yang sehat dan suportif.',
+    schedule: 'Senin – Jumat · 07.30 – 15.00 WIB',
+    room: 'Ruang Layanan BK Terpadu',
     email: 'intan.bk@sman1tangsel-contoh.sch.id',
     whatsappNumber: '6281200000103',
-    whatsappDisplay: '+62 812-0000-0103 (Contoh)',
+    whatsappDisplay: '+62 812-0000-0103',
+    photoUrl: '/assets/team/intan-meliana.jpg',
+    photoPosition: 'center 35%',
     avatarPalette: {
       bg: '#FEF3C7',
       coat: '#075E4B',

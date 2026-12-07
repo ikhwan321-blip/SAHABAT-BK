@@ -111,7 +111,7 @@ export const latestAnnouncements: LatestAnnouncement[] = [
     title: 'Asesmen Gaya Belajar & Minat Bakat Siswa Kelas X',
     dateLabel: 'Agenda Semester Berjalan',
     summary:
-      'Siswa kelas X dapat menjadwalkan diskusi hasil pemetaan gaya belajar bersama Ibu Intan Permatasari, S.Pd., M.Psi.',
+      'Siswa kelas X dapat menjadwalkan diskusi hasil pemetaan gaya belajar bersama Ibu Intan Meliana, S.Pd., Gr.',
     targetPage: 'layanan',
   },
 ];
@@ -123,7 +123,7 @@ export const articles: Article[] = [
     title: 'Menumbuhkan Motivasi Intrinsik Saat Semangat Belajar Menurun',
     excerpt:
       'Mengapa rasa bosan saat belajar itu wajar dan bagaimana membangun kembali konsistensi melalui target mikro.',
-    author: 'Dra. Vidya Kusumawardhani, M.Pd.',
+    author: 'Vidya Bella Stefanny, S.Pd., Gr.',
     publishedAt: '12 November 2026',
     readTime: '4 menit baca',
     accentTheme: '#064E3B',
@@ -144,7 +144,7 @@ export const articles: Article[] = [
     title: 'Membangun Integritas & Kepercayaan Diri di Lingkungan Sekolah',
     excerpt:
       'Karakter tangguh tidak lahir secara instan, melainkan dibentuk melalui pilihan jujur dan empati dalam keseharian.',
-    author: 'Serdo Pratama, S.Pd., Kons.',
+    author: 'Serdo Mayendi, S.Psi., Gr.',
     publishedAt: '5 November 2026',
     readTime: '5 menit baca',
     accentTheme: '#142D4E',
@@ -165,7 +165,7 @@ export const articles: Article[] = [
     title: 'Metode Matriks Prioritas untuk Menyeimbangkan Sekolah & Ekstrakurikuler',
     excerpt:
       'Cara membagi waktu secara adil antara tugas pelajaran, organisasi, persiapan kuliah, dan waktu istirahat.',
-    author: 'Intan Permatasari, S.Pd., M.Psi.',
+    author: 'Intan Meliana, S.Pd., Gr.',
     publishedAt: '28 Oktober 2026',
     readTime: '4 menit baca',
     accentTheme: '#075E4B',
@@ -186,7 +186,7 @@ export const articles: Article[] = [
     title: 'Mengenali Batas Emosi & Pentingnya Ruang Aman untuk Bercerita',
     excerpt:
       'Kesehatan mental sama pentingnya dengan kesehatan fisik. Kenali sinyal awal kelelahan emosional.',
-    author: 'Intan Permatasari, S.Pd., M.Psi.',
+    author: 'Intan Meliana, S.Pd., Gr.',
     publishedAt: '19 Oktober 2026',
     readTime: '5 menit baca',
     accentTheme: '#0F766E',
@@ -207,7 +207,7 @@ export const articles: Article[] = [
     title: 'Teknik Menurunkan Kecemasan Menjelang Ujian & Tryout UTBK',
     excerpt:
       'Langkah praktis menenangkan sistem saraf sebelum menghadapi ujian penting agar pikiran tetap jernih.',
-    author: 'Dra. Vidya Kusumawardhani, M.Pd.',
+    author: 'Vidya Bella Stefanny, S.Pd., Gr.',
     publishedAt: '10 Oktober 2026',
     readTime: '4 menit baca',
     accentTheme: '#B45309',
@@ -228,7 +228,7 @@ export const articles: Article[] = [
     title: 'Memetakan Minat, Bakat, dan Peluang Profesi Masa Depan Sejak Kelas XI',
     excerpt:
       'Memilih jurusan kuliah bukan sekadar mengikuti tren, melainkan menemukan irisan antara minat dan kompetensi.',
-    author: 'Serdo Pratama, S.Pd., Kons.',
+    author: 'Serdo Mayendi, S.Psi., Gr.',
     publishedAt: '2 Oktober 2026',
     readTime: '5 menit baca',
     accentTheme: '#142D4E',
@@ -249,7 +249,7 @@ export const articles: Article[] = [
     title: 'Strategi Cerdas Menyusun Pilihan Prodi SNBP, SNBT & Jalur Cadangan',
     excerpt:
       'Panduan menyusun rencana A, B, dan C agar peluang diterima di perguruan tinggi impian tetap optimal.',
-    author: 'Dra. Vidya Kusumawardhani, M.Pd.',
+    author: 'Vidya Bella Stefanny, S.Pd., Gr.',
     publishedAt: '25 September 2026',
     readTime: '6 menit baca',
     accentTheme: '#064E3B',

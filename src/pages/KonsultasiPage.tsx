@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { counselors } from '../data/teachers';
 import { consultationProcedures, schoolIdentity } from '../data/school';
-import { PortraitAvatar } from '../components/Visuals';
+import { TeamMemberPhoto } from '../components/Visuals';
 
 export function KonsultasiPage() {
   const [selectedCounselorId, setSelectedCounselorId] = useState(counselors[0].id);
@@ -63,10 +63,10 @@ export function KonsultasiPage() {
       <section className="glass-panel p-5 sm:p-7 space-y-5">
         <div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#142D4E]">
-            Pilih Guru BK &amp; Hubungi via WhatsApp
+            TIM SAHABAT BK · Hubungi via WhatsApp
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Sesuaikan dengan tingkat kelas atau fokus konsultasi yang dibutuhkan.
+          <p className="text-xs sm:text-sm text-slate-700 mt-1">
+            Kenali tim Sahabat BK yang siap mendampingi dan mendukung perkembangan peserta didik.
           </p>
         </div>
 
@@ -80,29 +80,30 @@ export function KonsultasiPage() {
             return (
               <div
                 key={teacher.id}
-                className="portal-card p-6 flex flex-col justify-between space-y-5"
+                className="group portal-card p-5 flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3.5">
-                    <PortraitAvatar
-                      palette={teacher.avatarPalette}
-                      size={80}
-                      label={`Foto ${teacher.fullNameWithDegree}`}
-                    />
-                    <div>
-                      <h3 className="text-base font-bold text-[#142D4E] leading-snug">
-                        {teacher.fullNameWithDegree}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#064E3B] mt-0.5">
-                        {teacher.role}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        {teacher.assignedClasses}
-                      </p>
-                    </div>
+                  <TeamMemberPhoto
+                    photoUrl={teacher.photoUrl}
+                    photoPosition={teacher.photoPosition}
+                    fullNameWithDegree={teacher.fullNameWithDegree}
+                    avatarPalette={teacher.avatarPalette}
+                    variant="card"
+                  />
+
+                  <div>
+                    <h3 className="text-base font-bold text-[#142D4E] leading-snug">
+                      {teacher.fullNameWithDegree}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#064E3B] mt-0.5">
+                      {teacher.role}
+                    </p>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      {teacher.assignedClasses}
+                    </p>
                   </div>
 
-                  <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3.5 space-y-2 text-xs text-slate-600">
+                  <div className="rounded-xl bg-white/65 border border-white/70 p-3.5 space-y-2 text-xs text-slate-700">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                       <span>{teacher.schedule}</span>
@@ -155,7 +156,7 @@ export function KonsultasiPage() {
             {consultationProcedures.map((item) => (
               <div
                 key={item.step}
-                className="flex items-start gap-4 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80"
+                className="flex items-start gap-4 p-4 minimal-stat-card"
               >
                 <div className="w-9 h-9 rounded-xl bg-[#064E3B] text-white text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">
                   {item.step}
@@ -164,7 +165,7 @@ export function KonsultasiPage() {
                   <h3 className="text-sm font-bold text-[#142D4E]">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -174,12 +175,12 @@ export function KonsultasiPage() {
         </section>
 
         {/* External WhatsApp Message Builder (No DB / No Backend) */}
-        <section className="lg:col-span-6 portal-card p-6 sm:p-8 space-y-5 bg-gradient-to-b from-white to-[#F1FCF6]">
+        <section className="lg:col-span-6 portal-paper-card p-6 sm:p-8 space-y-5">
           <div>
             <h2 className="text-xl font-bold text-[#142D4E]">
               Kirim Permohonan Janji Konsultasi
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-700 mt-1">
               Formulir ini hanya menyusun pesan otomatis untuk dikirim langsung melalui aplikasi WhatsApp Anda. Tidak ada data yang disimpan di server.
             </p>
           </div>

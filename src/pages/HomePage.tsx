@@ -21,9 +21,13 @@ import {
 } from 'lucide-react';
 import { PageId } from '../types/navigation';
 import { schoolIdentity } from '../data/school';
-import { availableYears, graduationStatistics } from '../data/statistics';
+import {
+  availableYears,
+  defaultStatsYear,
+  graduationStatistics,
+} from '../data/statistics';
 import { achievements } from '../data/achievements';
-import { universityTargets } from '../data/universities';
+import { getUniversitiesForYear } from '../data/universities';
 import { counselors } from '../data/teachers';
 import { BidangId, homeServiceCards } from '../data/services';
 import {
@@ -32,10 +36,12 @@ import {
   motivationalQuotes,
 } from '../data/articles';
 import { careerInfoItems } from '../data/careerInfo';
+import { snbp2023Records } from '../data/snbp2023';
 import {
   AksaraOrnamentDivider,
   GraduationBannerVisual,
   PortraitAvatar,
+  TeamMemberPhoto,
   UniversityEmblem,
 } from '../components/Visuals';
 import { GraduationDonutDashboard } from '../components/StatisticsCharts';
@@ -75,7 +81,7 @@ function getRankMedalColor(rank: 1 | 2 | 3) {
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [selectedYear, setSelectedYear] = useState<string>(availableYears[0]);
+  const [selectedYear, setSelectedYear] = useState<string>(defaultStatsYear);
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -158,11 +164,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
       }
     });
 
+    snbp2023Records.forEach((row) => {
+      if (
+        row.nama.toLowerCase().includes(q) ||
+        row.universitas.toLowerCase().includes(q) ||
+        row.programStudi.toLowerCase().includes(q)
+      ) {
+        results.push({
+          id: `snbp-2023-${row.no}`,
+          title: `${row.nama} — ${row.universitas}`,
+          category: `Lolos SNBP 2023 · ${row.programStudi}`,
+          page: 'prestasi',
+        });
+      }
+    });
+
     return results.slice(0, 6);
   }, [searchQuery]);
 
   const currentQuote = motivationalQuotes[quoteIndex];
-  const featuredUniversities = universityTargets.slice(0, 7);
+  const featuredUniversities = useMemo(
+    () => getUniversitiesForYear(selectedYear).slice(0, 7),
+    [selectedYear]
+  );
   const maxUniCount = Math.max(
     ...featuredUniversities.map((u) => u.acceptedByYear[selectedYear] ?? 1),
     1
@@ -171,12 +195,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="space-y-7 sm:space-y-9">
-      {/* 4. OPEN EDITORIAL HERO SECTION — menyatu langsung di atas foto asli sekolah */}
+      {/* A. HERO SECTION — Foto bersama 3 anggota tim sebagai background full-width */}
       <section
         aria-label="Sambutan Portal SAHABAT BK"
-        className="pt-3 pb-5 sm:pt-8 sm:pb-8 lg:pt-12 lg:pb-10"
+        className="relative rounded-3xl overflow-hidden border border-white/40 shadow-2xl min-h-[500px] sm:min-h-[560px] lg:min-h-[600px] flex flex-col justify-end"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        {/* Background foto bersama dengan posisi proporsional agar ketiga anggota terlihat utuh */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-no-repeat bg-[position:center_54%] sm:bg-[position:center_60%] lg:bg-[position:center_65%]"
+          style={{
+            backgroundImage: `url('${schoolIdentity.heroPhotoUrl}')`,
+          }}
+        />
+
+        {/* Overlay transparan lembut di bagian bawah agar wajah & sosok tim di atas tetap cerah, sementara teks terbaca jelas */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(6, 78, 59, 0.06) 0%, rgba(6, 78, 59, 0.14) 44%, rgba(6, 78, 59, 0.78) 76%, rgba(12, 35, 60, 0.92) 100%)',
+          }}
+        />
+
+        {/* Konten Identitas SAHABAT BK & Pencarian Cepat di bagian bawah Hero */}
+        <div className="relative z-10 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8 text-white">
             <div className="flex items-stretch gap-3.5 sm:gap-4">
               <span
@@ -196,12 +240,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <p className="font-serif italic text-base sm:text-xl text-white/95 mt-4 sm:mt-5 leading-relaxed max-w-2xl drop-shadow-sm">
+            <p className="text-xs sm:text-sm text-emerald-50/95 mt-3 max-w-2xl leading-relaxed">
+              {schoolIdentity.heroText}
+            </p>
+
+            <p className="font-serif italic text-base sm:text-xl text-white/95 mt-2 leading-relaxed max-w-2xl drop-shadow-sm">
               “Mengenal Diri, Meraih Prestasi,
               <br className="hidden sm:inline" /> Menuju Masa Depan yang Gemilang.”
             </p>
 
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('layanan')}
@@ -213,14 +261,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('profil')}
-                className="px-5 py-2.5 sm:py-3 rounded-xl bg-[#FAF9F4]/18 hover:bg-[#FAF9F4]/28 text-white border border-white/40 text-xs sm:text-sm font-semibold backdrop-blur-md transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 sm:py-3 rounded-xl bg-[#FAF9F4]/20 hover:bg-[#FAF9F4]/30 text-white border border-white/45 text-xs sm:text-sm font-semibold backdrop-blur-md transition-colors whitespace-nowrap shrink-0"
               >
                 Kenali Tim BK
               </button>
             </div>
           </div>
 
-          {/* Search Bar menyatu elegan di kanan bawah hero */}
+          {/* Search Bar Glassmorphism di kanan bawah Hero */}
           <div className="lg:col-span-4 relative">
             <label
               htmlFor="portal-quick-search"
@@ -235,13 +283,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari SNBP, konsultasi, artikel..."
-                className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#FAF9F4]/92 backdrop-blur-md border border-white/70 text-sm text-[#142D4E] placeholder:text-slate-500 shadow-lg focus:bg-white focus:border-[#10B981] focus:outline-none"
+                placeholder="Cari SNBP 2023, konsultasi, artikel..."
+                className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#FAF9F4]/85 backdrop-blur-md border border-white/70 text-sm text-[#142D4E] placeholder:text-slate-600 shadow-lg focus:bg-white focus:border-[#10B981] focus:outline-none"
               />
             </div>
 
             {searchQuery.trim().length > 0 && (
-              <div className="absolute left-0 right-0 mt-2 bg-[#FAF9F4]/98 backdrop-blur-md rounded-2xl border border-[#064E3B]/15 shadow-2xl z-30 overflow-hidden">
+              <div className="absolute left-0 right-0 mt-2 bg-[#FAF9F4]/95 backdrop-blur-lg rounded-2xl border border-[#064E3B]/15 shadow-2xl z-30 overflow-hidden">
                 {searchResults.length > 0 ? (
                   <ul className="divide-y divide-slate-200/70">
                     {searchResults.map((res) => (
@@ -281,7 +329,85 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* B. STATISTIK PTN/PTS (Ringkas, Proporsional, Mobile-First) */}
+      {/* B. TIM SAHABAT BK — 3 Profil Anggota dengan Foto Asli & Nama Lengkap + Gelar */}
+      <section className="glass-panel p-5 sm:p-7">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#142D4E]">
+              TIM SAHABAT BK
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-700 mt-1">
+              Kenali tim Sahabat BK yang siap mendampingi dan mendukung perkembangan peserta didik.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('profil')}
+            className="px-4 py-2 rounded-xl bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#075E4B] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <span>Profil Lengkap BK</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          {counselors.map((teacher) => (
+            <article
+              key={teacher.id}
+              className="group minimal-stat-card p-4 sm:p-5 flex flex-col justify-between space-y-4"
+            >
+              <div className="space-y-4">
+                <TeamMemberPhoto
+                  photoUrl={teacher.photoUrl}
+                  photoPosition={teacher.photoPosition}
+                  fullNameWithDegree={teacher.fullNameWithDegree}
+                  avatarPalette={teacher.avatarPalette}
+                  variant="card"
+                />
+
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-[#142D4E] leading-snug">
+                    {teacher.fullNameWithDegree}
+                  </h3>
+                  <div className="text-xs font-semibold text-[#064E3B] mt-0.5">
+                    {teacher.role}
+                  </div>
+                  <div className="text-[11px] text-slate-600 mt-1">
+                    {teacher.assignedClasses}
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {teacher.bio}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-[#064E3B]/10 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#10B981]" />
+                    <span>{teacher.schedule}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#064E3B]" />
+                    <span>{teacher.room}</span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('konsultasi')}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#D1FAE5]/80 hover:bg-[#064E3B] text-[#064E3B] hover:text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Jadwalkan Konsultasi</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* C. STATISTIK PTN/PTS (Ringkas, Proporsional, Mobile-First) */}
       <section className="glass-panel p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
@@ -293,7 +419,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Statistik Kelulusan PTN &amp; PTS
               </h2>
               <p className="text-xs text-slate-600">
-                Data contoh sebaran kelulusan siswa per jalur masuk
+                Data sebaran kelulusan siswa per jalur masuk
               </p>
             </div>
           </div>
@@ -309,7 +435,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               id="home-year-select"
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-[#064E3B]/15 bg-white text-xs sm:text-sm font-bold text-[#064E3B] focus:border-[#10B981] focus:outline-none"
+              className="h-9 px-3 rounded-xl border border-[#064E3B]/15 bg-white/85 text-xs sm:text-sm font-bold text-[#064E3B] focus:border-[#10B981] focus:outline-none"
             >
               {availableYears.map((yr) => (
                 <option key={yr} value={yr}>
@@ -322,24 +448,53 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         <GraduationDonutDashboard stats={currentStats} />
 
-        <div className="mt-4 pt-3 border-t border-[#064E3B]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-          <span>
-            Total lulusan:{' '}
-            <strong className="text-[#142D4E] tabular-nums">
-              {currentStats.totalGraduates} siswa
-            </strong>{' '}
-            · Diterima studi lanjut:{' '}
-            <strong className="text-[#064E3B] tabular-nums">
-              {currentStats.acceptedHigherEdTotal} siswa
-            </strong>
-          </span>
-          <span className="text-slate-500">{currentStats.notes}</span>
+        <div className="mt-4 pt-3 border-t border-[#064E3B]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
+          <div className="min-w-0">
+            {currentStats.totalGraduates !== undefined ? (
+              <span>
+                Total lulusan:{' '}
+                <strong className="text-[#142D4E] tabular-nums">
+                  {currentStats.totalGraduates} siswa
+                </strong>{' '}
+                · Diterima studi lanjut:{' '}
+                <strong className="text-[#064E3B] tabular-nums">
+                  {currentStats.acceptedHigherEdTotal} siswa
+                </strong>
+              </span>
+            ) : (
+              <span>
+                Tercatat jalur SNBP {currentStats.year}:{' '}
+                <strong className="text-[#064E3B] tabular-nums">
+                  {currentStats.snbpCount} siswa
+                </strong>
+                {currentStats.recordedUniversitiesCount ? (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <strong className="text-[#142D4E] tabular-nums">
+                      {currentStats.recordedUniversitiesCount} PTN tujuan
+                    </strong>
+                  </>
+                ) : null}{' '}
+                <span className="text-slate-500">
+                  (data jalur lainnya belum tersedia)
+                </span>
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('prestasi')}
+            className="self-end sm:self-auto shrink-0 font-semibold text-[#064E3B] hover:text-[#075E4B] hover:underline whitespace-nowrap"
+          >
+            Lihat Data Alumni SNBP →
+          </button>
         </div>
       </section>
 
-      {/* C. PRESTASI SISWA & D. TARGET UNIVERSITAS PTN/PTS */}
+      {/* D. PRESTASI SISWA & E. TARGET UNIVERSITAS PTN/PTS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* C. Prestasi Siswa — Ivory Editorial Panel */}
+        {/* D. Prestasi Siswa — Translucent Ivory Glass Panel */}
         <section className="lg:col-span-5 ivory-panel p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-3 mb-4">
@@ -351,7 +506,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <h2 className="font-serif text-lg sm:text-xl font-bold text-[#142D4E]">
                     Prestasi Siswa
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Capaian akademik &amp; nonakademik
                   </p>
                 </div>
@@ -383,14 +538,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         <h3 className="text-sm font-bold text-[#142D4E]">
                           {item.studentName}
                         </h3>
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-slate-600">
                           · {item.className}
                         </span>
                       </div>
                       <p className="text-xs font-semibold text-[#064E3B] mt-0.5">
                         {item.award}
                       </p>
-                      <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
+                      <p className="text-[11px] text-slate-600 mt-0.5 line-clamp-1">
                         {item.competitionName} · {item.level} ({item.year})
                       </p>
                     </div>
@@ -409,7 +564,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </section>
 
-        {/* D. Target Universitas PTN/PTS — Translucent Glass Panel + Visual Card */}
+        {/* E. Target Universitas PTN/PTS — Translucent Glass Panel + Visual Card */}
         <section className="lg:col-span-7 glass-panel p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2.5">
@@ -421,7 +576,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   Target Universitas PTN &amp; PTS
                 </h2>
                 <p className="text-xs text-slate-600">
-                  Distribusi penerimaan angkatan {selectedYear}
+                  Distribusi penerimaan angkatan {selectedYear} &amp; daftar alumni SNBP 2023
                 </p>
               </div>
             </div>
@@ -430,7 +585,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={() => onNavigate('prestasi')}
               className="text-xs font-bold text-[#064E3B] hover:underline whitespace-nowrap"
             >
-              Statistik Lengkap →
+              Data Lengkap →
             </button>
           </div>
 
@@ -468,7 +623,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <span className="text-sm font-extrabold text-[#064E3B] tabular-nums">
                         {count}
                       </span>
-                      <span className="text-[11px] text-slate-500 ml-1">
+                      <span className="text-[11px] text-slate-600 ml-1">
                         siswa
                       </span>
                     </div>
@@ -477,7 +632,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               })}
             </div>
 
-            <div className="md:col-span-5 rounded-2xl overflow-hidden border border-[#064E3B]/10 relative min-h-[190px] flex flex-col justify-between">
+            <div className="md:col-span-5 rounded-2xl overflow-hidden border border-white/60 relative min-h-[190px] flex flex-col justify-between">
               <div className="absolute inset-0">
                 <GraduationBannerVisual />
               </div>
@@ -485,100 +640,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <p className="font-serif italic text-base font-semibold text-[#142D4E] leading-snug">
                   “Raih cita-citamu dengan persiapan terbaik.”
                 </p>
-                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                  Rasionalisasi SNBP, UTBK-SNBT, dan jalur beasiswa bersama guru BK.
+                <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                  Tersedia daftar resmi 24 siswa lolos SNBP 2023 ke 8 PTN tujuan beserta prodi.
                 </p>
               </div>
-              <div className="relative z-10 p-4 pt-0">
+              <div className="relative z-10 p-4 pt-0 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('prestasi')}
+                  className="px-3.5 py-2 rounded-xl bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#075E4B] transition-colors whitespace-nowrap"
+                >
+                  Data SNBP 2023
+                </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('informasi')}
-                  className="px-3.5 py-2 rounded-xl bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#075E4B] transition-colors whitespace-nowrap"
+                  className="px-3.5 py-2 rounded-xl bg-white/85 text-[#142D4E] text-xs font-semibold hover:bg-white transition-colors whitespace-nowrap"
                 >
-                  Pusat Info Kampus
+                  Info Kampus
                 </button>
               </div>
             </div>
           </div>
         </section>
       </div>
-
-      {/* E. TIM BIMBINGAN KONSELING — Foto Profil Jelas & Proporsional */}
-      <section className="ivory-panel p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#142D4E]">
-              Tim Bimbingan dan Konseling
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Konselor sekolah yang siap mendampingi perkembangan pribadi, belajar, dan karier Anda
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('profil')}
-            className="px-4 py-2 rounded-xl bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#075E4B] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
-          >
-            <span>Profil Lengkap BK</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {counselors.map((teacher) => (
-            <div
-              key={teacher.id}
-              className="minimal-stat-card p-5 flex flex-col justify-between space-y-4"
-            >
-              <div>
-                <div className="flex items-center gap-4">
-                  <PortraitAvatar
-                    palette={teacher.avatarPalette}
-                    size={82}
-                    label={`Foto ${teacher.fullNameWithDegree}`}
-                  />
-                  <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-bold text-[#142D4E] leading-snug">
-                      {teacher.fullNameWithDegree}
-                    </h3>
-                    <div className="text-xs font-semibold text-[#064E3B] mt-0.5">
-                      {teacher.role}
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
-                      {teacher.assignedClasses}
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3.5">
-                  {teacher.bio}
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#064E3B]/10 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-[#10B981]" />
-                    <span>{teacher.schedule}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#064E3B]" />
-                    <span>{teacher.room}</span>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('konsultasi')}
-                  className="w-full py-2 px-3 rounded-xl bg-[#D1FAE5]/75 hover:bg-[#064E3B] text-[#064E3B] hover:text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Jadwalkan Konsultasi</span>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* F. LAYANAN BK, G. TIPS & MOTIVASI, H. INFORMASI TERBARU */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -610,7 +695,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() =>
                   onNavigate(srv.targetPage, { bidang: srv.targetBidang })
                 }
-                className="group minimal-stat-card p-3 text-left hover:border-[#10B981] hover:bg-white transition-all flex items-start gap-2.5"
+                className="group minimal-stat-card p-3 text-left hover:border-[#10B981] hover:bg-white/85 transition-all flex items-start gap-2.5"
               >
                 <span
                   className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105"
@@ -625,7 +710,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="text-xs font-bold text-[#142D4E] leading-snug">
                     {srv.title}
                   </div>
-                  <div className="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-tight">
+                  <div className="text-[11px] text-slate-600 line-clamp-2 mt-0.5 leading-tight">
                     {srv.shortDesc}
                   </div>
                 </div>
@@ -676,7 +761,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <p className="text-xs font-semibold text-[#D9AD50] mt-3">
               — {currentQuote.author}
             </p>
-            <p className="text-[11px] text-emerald-100/80 mt-0.5">
+            <p className="text-[11px] text-emerald-100/85 mt-0.5">
               {currentQuote.context}
             </p>
           </div>
@@ -698,7 +783,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </section>
 
-        {/* H. Informasi Terbaru — Ivory Panel */}
+        {/* H. Informasi Terbaru — Ivory Glass Panel */}
         <section className="lg:col-span-4 ivory-panel p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-3 mb-4">
@@ -726,7 +811,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   className="w-full py-2.5 text-left group flex items-start justify-between gap-3 hover:bg-[#D1FAE5]/30 rounded-lg px-2 -mx-2 transition-colors"
                 >
                   <div className="min-w-0">
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[11px] text-slate-600">
                       <span className="font-bold text-[#064E3B]">
                         {item.type}
                       </span>{' '}
@@ -735,7 +820,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <div className="text-xs sm:text-sm font-semibold text-[#142D4E] group-hover:text-[#064E3B] mt-0.5 line-clamp-1">
                       {item.title}
                     </div>
-                    <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                    <div className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">
                       {item.summary}
                     </div>
                   </div>

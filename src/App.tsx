@@ -92,24 +92,24 @@ export default function App() {
           style={{
             backgroundImage: `url('${schoolIdentity.heroPhotoUrl}')`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center center',
+            backgroundPosition: 'center 60%',
             backgroundRepeat: 'no-repeat',
           }}
         />
-        {/* Forest Green & Deep Emerald soft translucent wash keeping buildings & trees clear */}
+        {/* Subtle translucent emerald-navy wash keeping the background team & courtyard legible behind glass panels */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6, 78, 59, 0.56) 0%, rgba(7, 94, 75, 0.34) 38%, rgba(6, 78, 59, 0.42) 72%, rgba(20, 45, 78, 0.54) 100%)',
+              'linear-gradient(180deg, rgba(6, 78, 59, 0.34) 0%, rgba(7, 94, 75, 0.24) 40%, rgba(6, 78, 59, 0.32) 74%, rgba(20, 45, 78, 0.48) 100%)',
           }}
         />
-        {/* Soft vignette for atmospheric edge depth without darkening the center */}
+        {/* Soft vignette for atmospheric edge depth without obscuring center */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse at center, transparent 42%, rgba(6, 78, 59, 0.38) 100%)',
+              'radial-gradient(ellipse at center, transparent 46%, rgba(6, 78, 59, 0.3) 100%)',
           }}
         />
       </div>

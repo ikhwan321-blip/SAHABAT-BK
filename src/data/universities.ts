@@ -1,8 +1,11 @@
 /**
  * DATA STATIS TARGET UNIVERSITAS PTN / PTS / KEDINASAN
  * ====================================================
- * Daftar universitas tujuan beserta logo resmi lokal dan jumlah siswa diterima per tahun.
+ * Tahun 2023 diturunkan langsung dari data resmi SNBP 2023 (snbpRecords).
+ * Tahun 2024–2026 menggunakan daftar universitas tujuan yang tersedia.
  */
+
+import { snbpRecords, summarizeSnbpByUniversity } from './snbp2023';
 
 export interface UniversityTarget {
   id: string;
@@ -10,7 +13,7 @@ export interface UniversityTarget {
   shortName: string;
   category: 'PTN' | 'PTS' | 'Kedinasan';
   city: string;
-  logoUrl: string;
+  logoUrl?: string;
   brandColor: string;
   accentColor: string;
   acceptedByYear: Record<string, number>;
@@ -139,3 +142,130 @@ export const universityTargets: UniversityTarget[] = [
     officialUrl: 'https://dikdin.bkn.go.id',
   },
 ];
+
+const snbpUniversityMeta: Record<
+  string,
+  {
+    id: string;
+    shortName: string;
+    city: string;
+    logoUrl?: string;
+    brandColor: string;
+    accentColor: string;
+    officialUrl: string;
+  }
+> = {
+  'INSTITUT PERTANIAN BOGOR': {
+    id: 'snbp-ipb',
+    shortName: 'IPB',
+    city: 'Bogor',
+    logoUrl: '/assets/universities/ipb.png',
+    brandColor: '#047857',
+    accentColor: '#10B981',
+    officialUrl: 'https://admisi.ipb.ac.id',
+  },
+  'UIN JAKARTA': {
+    id: 'snbp-uinjkt',
+    shortName: 'UIN',
+    city: 'Tangerang Selatan',
+    logoUrl: '/assets/universities/uinjkt.png',
+    brandColor: '#10B981',
+    accentColor: '#064E3B',
+    officialUrl: 'https://admisi.uinjkt.ac.id',
+  },
+  'INSTITUT TEKNOLOGI BANDUNG': {
+    id: 'snbp-itb',
+    shortName: 'ITB',
+    city: 'Bandung',
+    logoUrl: '/assets/universities/itb.png',
+    brandColor: '#0369A1',
+    accentColor: '#142D4E',
+    officialUrl: 'https://admission.itb.ac.id',
+  },
+  'UNIVERSITAS BRAWIJAYA': {
+    id: 'snbp-ub',
+    shortName: 'UB',
+    city: 'Malang',
+    logoUrl: '/assets/universities/ub.png',
+    brandColor: '#142D4E',
+    accentColor: '#D9AD50',
+    officialUrl: 'https://selma.ub.ac.id',
+  },
+  'UPN VETERAN JAKARTA': {
+    id: 'snbp-upnvj',
+    shortName: 'UPNVJ',
+    city: 'Jakarta',
+    brandColor: '#064E3B',
+    accentColor: '#10B981',
+    officialUrl: 'https://penmaru.upnvj.ac.id',
+  },
+  'UNIVERSITAS INDONESIA': {
+    id: 'snbp-ui',
+    shortName: 'UI',
+    city: 'Depok',
+    logoUrl: '/assets/universities/ui.svg',
+    brandColor: '#D9AD50',
+    accentColor: '#142D4E',
+    officialUrl: 'https://penerimaan.ui.ac.id',
+  },
+  'INSTITUT TEKNOLOGI KALIMANTAN': {
+    id: 'snbp-itk',
+    shortName: 'ITK',
+    city: 'Balikpapan',
+    brandColor: '#0369A1',
+    accentColor: '#D9AD50',
+    officialUrl: 'https://pmb.itk.ac.id',
+  },
+  'UNIVERSITAS PADJAJARAN': {
+    id: 'snbp-unpad',
+    shortName: 'UNPAD',
+    city: 'Sumedang',
+    logoUrl: '/assets/universities/unpad.svg',
+    brandColor: '#0284C7',
+    accentColor: '#D9AD50',
+    officialUrl: 'https://smup.unpad.ac.id',
+  },
+};
+
+function formatSnbpUniversityName(raw: string): string {
+  return raw
+    .split(' ')
+    .map((word) => {
+      if (word === 'UIN' || word === 'UPN') return word;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(' ');
+}
+
+/**
+ * Mengambil daftar perguruan tinggi untuk tahun tertentu.
+ * Untuk tahun 2023, seluruh data dihitung langsung dari data resmi SNBP 2023.
+ */
+export function getUniversitiesForYear(year: string): UniversityTarget[] {
+  if (year === '2023') {
+    const records2023 = snbpRecords.filter((row) => row.tahun === '2023');
+    const summary2023 = summarizeSnbpByUniversity(records2023);
+    return summary2023.map((item) => {
+      const meta = snbpUniversityMeta[item.universitas];
+      const fallbackShort = item.universitas
+        .split(' ')
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 5);
+      return {
+        id: meta?.id ?? `snbp-${item.universitas.toLowerCase().replace(/\s+/g, '-')}`,
+        name: formatSnbpUniversityName(item.universitas),
+        shortName: meta?.shortName ?? fallbackShort,
+        category: 'PTN',
+        city: meta?.city ?? 'Indonesia',
+        logoUrl: meta?.logoUrl,
+        brandColor: meta?.brandColor ?? '#064E3B',
+        accentColor: meta?.accentColor ?? '#10B981',
+        acceptedByYear: { '2023': item.count },
+        officialUrl: meta?.officialUrl ?? 'https://snpmb.bppp.kemdikbud.go.id',
+      };
+    });
+  }
+
+  return universityTargets;
+}

@@ -218,6 +218,80 @@ export function PortraitAvatar({
   );
 }
 
+export function TeamMemberPhoto({
+  photoUrl,
+  photoPosition = 'center 42%',
+  fullNameWithDegree,
+  avatarPalette,
+  variant = 'card',
+}: {
+  photoUrl?: string;
+  photoPosition?: string;
+  fullNameWithDegree: string;
+  avatarPalette: {
+    bg: string;
+    coat?: string;
+    accent: string;
+    hair: string;
+    skin: string;
+    hijab?: boolean;
+  };
+  variant?: 'card' | 'compact';
+}) {
+  const [failed, setFailed] = React.useState(false);
+
+  if (!photoUrl || failed) {
+    if (variant === 'compact') {
+      return (
+        <PortraitAvatar
+          palette={avatarPalette}
+          size={80}
+          label={`Foto ${fullNameWithDegree}`}
+        />
+      );
+    }
+    return (
+      <div className="w-full aspect-[4/4.2] rounded-2xl bg-[#D1FAE5]/45 flex items-center justify-center">
+        <PortraitAvatar
+          palette={avatarPalette}
+          size={120}
+          label={`Foto ${fullNameWithDegree}`}
+        />
+      </div>
+    );
+  }
+
+  if (variant === 'compact') {
+    return (
+      <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-white/70 shadow-sm bg-[#FAF9F4]/60">
+        <img
+          src={photoUrl}
+          alt={`Foto ${fullNameWithDegree}`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover select-none"
+          style={{ objectPosition: photoPosition }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full aspect-[4/4.2] rounded-2xl overflow-hidden border border-white/65 shadow-sm bg-[#064E3B]/10">
+      <img
+        src={photoUrl}
+        alt={`Foto ${fullNameWithDegree}`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover select-none transition-transform duration-300 group-hover:scale-[1.02]"
+        style={{ objectPosition: photoPosition }}
+      />
+    </div>
+  );
+}
+
 export function UniversityEmblem({
   shortName,
   name,
@@ -235,7 +309,9 @@ export function UniversityEmblem({
   if (!logoUrl || failed) {
     return (
       <div
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 text-[10px] font-extrabold text-white"
+        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-white px-0.5 leading-none ${
+          shortName.length >= 5 ? 'text-[8.5px]' : 'text-[10px]'
+        }`}
         style={{ backgroundColor: brandColor }}
         aria-hidden="true"
       >

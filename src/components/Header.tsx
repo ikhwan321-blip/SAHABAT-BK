@@ -18,7 +18,7 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF9F4]/88 backdrop-blur-md border-b border-[#064E3B]/10 shadow-[0_4px_20px_-10px_rgba(6,78,59,0.18)]">
+    <header className="sticky top-0 z-40 bg-[#FAF9F4]/72 backdrop-blur-lg border-b border-white/50 shadow-[0_4px_24px_-10px_rgba(6,78,59,0.2)]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Unified Logo Emblem + Wordmark Lockup */}
         <button

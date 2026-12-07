@@ -45,7 +45,7 @@ export const schoolIdentity = {
   accreditation: 'Terakreditasi A (Unggul)',
   emblemLogoUrl: '/assets/sahabat-bk-emblem.png',
   logoUrl: '/assets/aistudio/file_00000000e058821186ff1ae135066f63_a229727a.png',
-  heroPhotoUrl: '/assets/aistudio/file_00000000b44c82118799d85cd862763d_4cc00b01.webp',
+  heroPhotoUrl: '/assets/aistudio/IMG_7003.JPG_257a6967.jpeg',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=SMAN+1+Kota+Tangerang+Selatan',
   developerName: 'IkhwanS',
   developerFullName: 'Ikhwan Suhardi',
@@ -54,7 +54,7 @@ export const schoolIdentity = {
   developerCardImageUrl: '/assets/aistudio/Gemini_Generated_Image_t9o78ut9o78ut9o7_dbf8cde7.jpg',
   developerUrl: 'https://wa.me/6289629714895',
   dataNotice:
-    'Catatan: Seluruh angka statistik, nama alumni/siswa contoh, dan rincian jadwal pada portal ini merupakan data contoh yang dapat diperbarui langsung melalui folder src/data/.',
+    'Catatan: Sebaran alumni SNBP 2023 bersumber langsung dari data resmi terlampir, sedangkan beberapa rincian jadwal/statistik tahun lainnya merupakan templat yang dapat diperbarui melalui folder src/data/.',
 };
 
 export const bkHistory = {
@@ -101,21 +101,21 @@ export const orgStructure: OrgNode[] = [
     tier: 'pimpinan',
   },
   {
-    role: 'Koordinator / Ketua BK',
-    name: 'Dra. Vidya Kusumawardhani, M.Pd.',
-    unit: 'Koordinator Program SAHABAT BK',
+    role: 'Guru Bimbingan dan Konseling',
+    name: 'Serdo Mayendi, S.Psi., Gr.',
+    unit: 'Tim SAHABAT BK · Pendampingan Karier & Siswa',
     tier: 'koordinator',
   },
   {
-    role: 'Guru BK Kelas XII & Karier',
-    name: 'Serdo Pratama, S.Pd., Kons.',
-    unit: 'Pendampingan PTN/PTS & Kedinasan',
+    role: 'Guru Bimbingan dan Konseling',
+    name: 'Vidya Bella Stefanny, S.Pd., Gr.',
+    unit: 'Tim SAHABAT BK · Akademik & Konseling',
     tier: 'pelaksana',
   },
   {
-    role: 'Guru BK Kelas X & XI',
-    name: 'Intan Permatasari, S.Pd., M.Psi.',
-    unit: 'Asesmen Minat, Sosial & Psikologis',
+    role: 'Guru Bimbingan dan Konseling',
+    name: 'Intan Meliana, S.Pd., Gr.',
+    unit: 'Tim SAHABAT BK · Psikososial & Pengembangan Diri',
     tier: 'pelaksana',
   },
 ];

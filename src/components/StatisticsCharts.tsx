@@ -146,7 +146,7 @@ export function GraduationDonutDashboard({
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
-                    width: `${Math.max(8, share)}%`,
+                    width: item.value > 0 ? `${Math.max(8, share)}%` : '0%',
                     backgroundColor: item.color,
                   }}
                 />
