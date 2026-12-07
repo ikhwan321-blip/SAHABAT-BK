@@ -48,7 +48,11 @@ export const schoolIdentity = {
   heroPhotoUrl: '/assets/aistudio/file_00000000b44c82118799d85cd862763d_4cc00b01.webp',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=SMAN+1+Kota+Tangerang+Selatan',
   developerName: 'IkhwanS',
-  developerUrl: 'mailto:Ikhwaaaans@gmail.com',
+  developerFullName: 'Ikhwan Suhardi',
+  developerWhatsApp: '6289629714895',
+  developerWhatsAppDisplay: '+62 896-2971-4895',
+  developerCardImageUrl: '/assets/aistudio/Gemini_Generated_Image_t9o78ut9o78ut9o7_dbf8cde7.jpg',
+  developerUrl: 'https://wa.me/6289629714895',
   dataNotice:
     'Catatan: Seluruh angka statistik, nama alumni/siswa contoh, dan rincian jadwal pada portal ini merupakan data contoh yang dapat diperbarui langsung melalui folder src/data/.',
 };
